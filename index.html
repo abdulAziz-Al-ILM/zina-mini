@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uz"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B5E20"><meta name="description" content="Zina — o‘z TXT va DOCX faylingizdan bepul test yeching. Fayllar qurilmangizda qoladi.">
+<title>Zina — Faylingizdan test</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+<script src="config.js" defer></script><script src="parser.js" defer></script><script src="app.js" defer></script>
+</head><body>
+<header><a class="brand" href="#" id="brand"><img src="icon.svg" width="36" height="36" alt=""><span>Zina<small>Faylingizdan test</small></span></a><span class="badge">Fayl serverga ketmaydi</span></header>
+<main>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<section id="home">
+ <div class="hero"><span class="eyebrow">SESSIYAGA BIR QADAM TAYYORROQ</span><h1>Faylni tanlang.<br>Bilimingizni sinang.</h1><p>Konspektingizdagi testlarni shu yerning o‘zida mashq qiling. Bepul, tez va hisob ochishsiz.</p></div>
+ <div class="card import"><label class="upload" for="file"><span class="upload-icon" aria-hidden="true">↥</span><strong>Test faylini tanlash</strong><span>TXT yoki DOCX · 8 MB gacha</span><input id="file" type="file" accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><p id="file-status" role="status"></p>
+ <details><summary>Matn kiritish va javob belgisi</summary><label for="source">Test matni</label><textarea id="source" rows="9" maxlength="2000000" placeholder="1. Bir bayt necha bit?&#10;+A) 8 bit&#10;B) 4 bit&#10;C) 16 bit"></textarea><label for="symbol">Maxsus to‘g‘ri javob belgisi (ixtiyoriy)</label><input id="symbol" maxlength="12" placeholder="Standart: + * # ✓"><button class="primary" id="parse-text">Matnni tahlil qilish</button></details>
+ <button class="text-button" id="demo">Namuna bilan sinab ko‘rish →</button>
+ <p class="hint">To‘g‘ri javobni +, *, # yoki ✓ bilan belgilang. Matnli TXT/DOCX uchun. PDF va fayl asboblari Android ilovada.</p></div>
+ <div id="review" class="card" hidden><span class="eyebrow">IMPORTNI TEKSHIRING</span><h2 id="review-title"></h2><p id="review-summary"></p><ul id="warnings"></ul><div id="question-preview"></div><p class="hint">Savol yoki javob noto‘g‘ri ajratilgan bo‘lsa, yuqoridagi matnni tuzating va qayta tahlil qiling.</p><label class="check" id="skip-label" hidden><input id="skip-invalid" type="checkbox">Muammoli savollarni o‘tkazib, faqat to‘g‘ri ajratilganlarini ishlatish</label><button id="start" class="primary">Mashqni boshlash</button></div>
+ <section class="lead-slot"></section>
+</section>
+<section id="player" hidden><div class="quiz-top"><button id="quit" class="text-button">← Tugatish</button><span id="score" class="badge"></span></div><div class="progress"><div id="progress"></div></div><p id="position" class="eyebrow"></p><h1 id="question"></h1><div id="choices"></div><p id="feedback" role="status" aria-live="polite"></p><button id="next" class="primary" disabled>Keyingi savol →</button></section>
+<section id="result" hidden><div class="card result-card"><span class="eyebrow">BUGUN YANA BIR ZINA</span><h1 id="result-score"></h1><p id="result-text"></p><div class="actions"><button id="retry" class="primary">Yana mashq qilish</button><button id="mistakes" class="secondary">Xatolarni takrorlash</button></div><button id="new-file" class="text-button">Boshqa fayl tanlash</button></div><section class="lead-slot"></section></section>
+<div class="share-card"><div><strong>Guruhdoshlaringizga ham yordam bering</strong><p>Botni ulashing. Shaxsiy test faylingiz yuborilmaydi.</p></div><button id="share" class="secondary">Guruhga ulashish ↗</button></div>
+<footer><span>Zina · Bilim sari har kuni bir zina.</span><a href="privacy.html">Maxfiylik</a></footer>
+</main>
+<template id="lead-template"><div class="card lead"><span class="eyebrow">ANDROID 12+ · ARM64</span><h2>Internetsiz (Oflayn) ishlash + Fayl vositalari (ZIP, qayta nomlash)</h2><p>Maxsus Android ilovamizning yopiq sinoviga (VIP) qo‘shiling. Faol va sodiq foydalanuvchilar uchun kelajakdagi mukofotlar rejalashtirilgan; hozircha kafolatlangan yoki olinadigan bonus yo‘q.</p><form class="lead-form"><label>Play Market’da ishlatadigan Gmail manzilingiz<input type="email" name="gmail" autocomplete="email" inputmode="email" maxlength="254" placeholder="ismingiz@gmail.com" required></label><label class="check"><input type="checkbox" name="consent" required>Gmail va Telegram ma’lumotlarimni sinovga qo‘shish uchun saqlashga roziman. Kirish havolasi shu botga keladi.</label><label class="check"><input type="checkbox" name="updates">Zina yangiliklari va kelajakdagi platforma haqida botdan xabar olishni istayman (ixtiyoriy).</label><button type="submit" class="primary">Yopiq sinovga yozilish</button><p class="lead-status" role="status" aria-live="polite"></p></form><p class="hint">Android ilovasi uchun Google Play’dagi hisobingiz kerak. Mukofotlar hali ishga tushmagan. <a href="privacy.html">Ma’lumotlardan foydalanish</a></p></div></template>
+</body></html>
