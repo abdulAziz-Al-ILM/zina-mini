@@ -112,7 +112,7 @@
   $('share').onclick = async () => {
     const text = 'Sessiyaga Zina bilan tayyorlaning: TXT yoki DOCX faylingizdan bepul test yeching. Fayllar telefonda qoladi.';
     try {
-      if (username && tg?.platform !== 'unknown' && tg?.isVersionAtLeast?.('6.7') && tg?.initDataUnsafe?.user) { tg.switchInlineQuery('zina', ['groups']); return; }
+      if (username && tg?.platform !== 'unknown' && tg?.isVersionAtLeast?.('6.7')) { tg.switchInlineQuery('zina', ['groups']); return; }
     } catch (_) { /* Telegram launch modes vary; use a standard share link. */ }
     const url = botUrl || location.href.split('?')[0].split('#')[0];
     if (tg?.platform && tg.platform !== 'unknown') { tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`); return; }
