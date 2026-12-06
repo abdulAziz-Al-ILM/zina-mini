@@ -9,7 +9,7 @@
   const demo = '1. Bir bayt necha bitdan iborat?\n+A) 8 bit\nB) 4 bit\nC) 16 bit\nD) 32 bit\n\n2. O‘zbekiston poytaxti qaysi shahar?\nA) Samarqand\n+B) Toshkent\nC) Buxoro\n\n3. Suvning kimyoviy formulasi qanday?\nA) CO2\nB) O2\n+C) H2O';
   try { tg?.ready(); tg?.expand(); tg?.setHeaderColor('#F8FAF8'); tg?.setBackgroundColor('#F8FAF8'); } catch (_) { /* Normal browser remains functional. */ }
   function notice(text) { $('notice').textContent = text; $('notice').hidden = !text; }
-  function show(id) { for (const name of ['home', 'player', 'result']) $(name).hidden = name !== id; notice(''); window.scrollTo({ top: 0, behavior: 'instant' }); }
+  function show(id) { for (const name of ['home', 'player', 'result']) $(name).hidden = name !== id; if ($('feedback-card')) $('feedback-card').hidden = id === 'player'; notice(''); window.scrollTo({ top: 0, behavior: 'instant' }); }
   function el(tag, text, className) { const e = document.createElement(tag); e.textContent = text; if (className) e.className = className; return e; }
   function readFile(file, method) {
     return new Promise((resolve, reject) => {
@@ -109,6 +109,39 @@
   $('mistakes').onclick = () => { const wrong = round.filter((_, i) => answers[i] !== true); if (wrong.length) begin(wrong); };
   function goHome() { if (!$('player').hidden && !window.confirm('Mashqdan chiqilsinmi? Bu urinish yo‘qoladi.')) return; show('home'); }
   $('new-file').onclick = goHome; $('brand').onclick = e => { e.preventDefault(); goHome(); };
+  for (const opener of document.querySelectorAll('.feedback-open')) {
+    opener.onclick = () => {
+      $('feedback-details').open = true;
+      $('feedback-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('feedback-text').focus({ preventScroll: true });
+    };
+  }
+  if ($('feedback-form')) $('feedback-form').onsubmit = event => {
+    event.preventDefault();
+    const text = $('feedback-text').value.trim(), kind = $('feedback-kind').value;
+    const status = $('feedback-status');
+    if (!text) { status.textContent = 'Taklif yoki muammoni yozing.'; return; }
+    const payload = JSON.stringify({ v: 1, type: 'feedback', kind, text });
+    if (new TextEncoder().encode(payload).length > 3900) { status.textContent = 'Xabar uzun. Biroz qisqartiring yoki bot chatiga yozing.'; return; }
+    const keyboard = new URLSearchParams(location.search).get('launch') === 'keyboard';
+    if (keyboard && tg?.platform && tg.platform !== 'unknown' && !tg.initDataUnsafe?.query_id) {
+      try {
+        tg.sendData(payload);
+        status.textContent = 'Xabar botga yuborildi. Tasdiqni bot chatida ko‘ring.';
+        $('feedback-form').querySelector('button').disabled = true;
+        return;
+      } catch (_) { /* Offer the private chat route below. */ }
+    }
+    if (!botUrl) { status.textContent = 'Bot hali ulanmagan. Keyinroq qayta urinib ko‘ring.'; return; }
+    status.replaceChildren(document.createTextNode('Matnni nusxalang, so‘ng botni ochib chatga yuboring. '));
+    const copy = el('button', 'Matnni nusxalash', 'text-button'); copy.type = 'button';
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(text); copy.textContent = 'Nusxalandi ✓'; }
+      catch (_) { $('feedback-text').select(); copy.textContent = 'Matn belgilandi — nusxalang'; }
+    };
+    const link = el('a', 'Botga yozish →'); link.href = `${botUrl}?start=feedback`; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    status.append(copy, document.createTextNode(' · '), link);
+  };
   $('share').onclick = async () => {
     const text = 'Sessiyaga Zina bilan tayyorlaning: TXT yoki DOCX faylingizdan bepul test yeching. Fayllar telefonda qoladi.';
     try {
